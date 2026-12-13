@@ -1,0 +1,3 @@
+<?php
+declare(strict_types=1);
+require_login();$old=(string)($_POST['password_lama']??'');$new=(string)($_POST['password_baru']??'');$q=db()->prepare('SELECT password_hash FROM users WHERE id=?');$q->execute([(int)current_user()['id']]);$row=$q->fetch();if(!$row||!password_verify($old,$row['password_hash'])||strlen($new)<10){flash('error','Password lama tidak sesuai atau password baru kurang dari 10 karakter.');redirect('profile');}$q=db()->prepare('UPDATE users SET password_hash=? WHERE id=?');$q->execute([password_hash($new,PASSWORD_DEFAULT),(int)current_user()['id']]);flash('success','Password berhasil diperbarui.');redirect('profile');

@@ -1,0 +1,3 @@
+<?php
+declare(strict_types=1);
+require_login();$actor=current_user();$id=(int)($_POST['id']??0);$q=db()->prepare('SELECT role,is_active FROM users WHERE id=?');$q->execute([$id]);$target=$q->fetch();if(!$target||$id===(int)$actor['id']||($actor['role']==='admin'&&$target['role']==='owner'))abort_forbidden();if(!in_array($actor['role'],['owner','admin'],true))abort_forbidden();$q=db()->prepare('UPDATE users SET is_active=? WHERE id=?');$q->execute([(int)$target['is_active']===1?0:1,$id]);flash('success','Status akun diperbarui.');redirect('users');

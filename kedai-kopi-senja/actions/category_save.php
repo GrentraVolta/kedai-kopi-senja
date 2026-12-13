@@ -1,0 +1,3 @@
+<?php
+declare(strict_types=1);
+require_login();require_role(['owner','admin']);$id=(int)($_POST['id']??0);$name=trim((string)($_POST['nama_kategori']??''));$desc=trim((string)($_POST['deskripsi']??''));if($name===''||mb_strlen($name)>50){flash('error','Nama kategori wajib diisi (maksimal 50 karakter).');redirect('categories');}try{if($id){$q=db()->prepare('UPDATE kategori_menu SET nama_kategori=?,deskripsi=? WHERE id=?');$q->execute([$name,$desc?:null,$id]);}else{$q=db()->prepare('INSERT INTO kategori_menu(nama_kategori,deskripsi) VALUES(?,?)');$q->execute([$name,$desc?:null]);}flash('success','Kategori berhasil disimpan.');}catch(Throwable $e){flash('error','Kategori gagal disimpan. Nama kategori mungkin sudah digunakan.');}redirect('categories');
